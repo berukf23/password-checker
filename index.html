@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Password Strength Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: #020617;
+      padding: 25px;
+      border-radius: 12px;
+      width: 300px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .strength {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .weak { color: #ef4444; }
+    .medium { color: #facc15; }
+    .strong { color: #22c55e; }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Password Checker</h2>
+    <input type="password" id="password" placeholder="Enter password" oninput="checkStrength()">
+    <div id="result" class="strength"></div>
+  </div>
+
+  <script>
+    function checkStrength() {
+      const password = document.getElementById("password").value;
+      const result = document.getElementById("result");
+      let score = 0;
+
+      if (password.length >= 8) score++;
+      if (/[A-Z]/.test(password)) score++;
+      if (/[a-z]/.test(password)) score++;
+      if (/[0-9]/.test(password)) score++;
+      if (/[^A-Za-z0-9]/.test(password)) score++;
+
+      if (score <= 2) {
+        result.textContent = "Weak";
+        result.className = "strength weak";
+      } else if (score <= 4) {
+        result.textContent = "Medium";
+        result.className = "strength medium";
+      } else {
+        result.textContent = "Strong";
+        result.className = "strength strong";
+      }
+    }
+  </script>
+
+</body>
+</html>
